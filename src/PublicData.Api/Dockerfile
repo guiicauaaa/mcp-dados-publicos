@@ -10,7 +10,7 @@ COPY src/PublicData.Web/ ./
 RUN npm run build
 
 # 2) .NET: restore with only the project files first, so the layer is cached while the code changes.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY build/ build/
