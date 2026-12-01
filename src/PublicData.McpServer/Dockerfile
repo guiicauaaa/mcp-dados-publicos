@@ -10,7 +10,7 @@ COPY src/Shared/ src/Shared/
 COPY src/PublicData.McpServer/ src/PublicData.McpServer/
 RUN dotnet publish src/PublicData.McpServer/PublicData.McpServer.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV MCP_TRANSPORT=http \
     ASPNETCORE_HTTP_PORTS=8080
