@@ -26,7 +26,7 @@ COPY src/PublicData.Api/ src/PublicData.Api/
 RUN dotnet publish src/PublicData.Api/PublicData.Api.csproj -c Release -o /app --no-restore
 
 # 3) Runtime.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080 \
     Chat__Mcp__Transport=http
